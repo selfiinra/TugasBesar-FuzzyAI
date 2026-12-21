@@ -35,19 +35,15 @@ def hitung_skor_risiko(data):
     return hasil
 
 # 2. MENGURUTKAN DAN MENGAMBIL 10 RISIKO TERENDAH
+
 def buat_peringkat(data, jumlah=10):
     hasil = hitung_skor_risiko(data)
-
-    # Mengurutkan skor dari terkecil ke terbesar
     hasil = hasil.sort_values(
-        by="skor_risiko",
-        ascending=True
+        by=["skor_risiko", "cicilan", "gaji"],
+        ascending=[True, True, False]
     ).reset_index(drop=True)
-
-    # Memberikan nomor peringkat
+    
     hasil.insert(0, "peringkat", range(1, len(hasil) + 1))
-
-    # Mengambil 10 calon debitur dengan risiko terendah
     top_10 = hasil.head(jumlah)
     return hasil, top_10
 
