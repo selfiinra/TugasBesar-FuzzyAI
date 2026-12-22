@@ -69,7 +69,7 @@ def _gambar(mf, batas, judul, xlabel, nama_file):
 
 
 def buat_grafik_membership_input():
-    _gambar(MF_GAJI, (0, 26), "MF Input: Gaji", "Gaji (juta/bulan)", "mf_gaji.png")
+    _gambar(MF_GAJI, (0, 30), "MF Input: Gaji", "Gaji (juta/bulan)", "mf_gaji.png")
     _gambar(MF_CICILAN, (0, 65), "MF Input: Persentase Cicilan",
             "Cicilan terhadap gaji (%)", "mf_cicilan.png")
     print("Grafik membership input tersimpan di folder grafik/")

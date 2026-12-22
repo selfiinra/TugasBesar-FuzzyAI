@@ -17,7 +17,7 @@ def baca_data():
             path = p
             break
     if path is None:
-        sys.exit(f"File data tidak ditemukan di folder data/. Cari: {KANDIDAT_FILE}")
+        sys.exit(f"File data tidak ditemukan di folder dataset/. Cari: {KANDIDAT_FILE}")
 
     mentah = pd.read_excel(path, header=None).iloc[:, :3]
     mentah.columns = ["id", "gaji", "cicilan"]
