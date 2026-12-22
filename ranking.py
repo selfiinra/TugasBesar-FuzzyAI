@@ -35,18 +35,25 @@ def hitung_skor_risiko(data):
     return hasil
 
 # 2. MENGURUTKAN DAN MENGAMBIL 10 RISIKO TERENDAH
-
 def buat_peringkat(data, jumlah=10):
     hasil = hitung_skor_risiko(data)
+
+    # Membulatkan skor untuk menentukan kesamaan nilai
+    hasil["skor_urut"] = hasil["skor_risiko"].round(6)
+
+    # Mengurutkan berdasarkan ketentuan tugas
     hasil = hasil.sort_values(
-        by=["skor_risiko", "cicilan", "gaji"],
+        by=["skor_urut", "cicilan", "gaji"],
         ascending=[True, True, False]
     ).reset_index(drop=True)
-    
+
+    # Menghapus kolom bantu
+    hasil = hasil.drop(columns=["skor_urut"])
+
+    # Memberikan nomor peringkat
     hasil.insert(0, "peringkat", range(1, len(hasil) + 1))
     top_10 = hasil.head(jumlah)
     return hasil, top_10
-
 
 # 3. MENYIMPAN HASIL KE EXCEL
 def simpan_peringkat(top_10):
@@ -61,6 +68,14 @@ def simpan_peringkat(top_10):
         folder_output,
         "peringkat.xlsx"
     )
+
+    top_10_excel = top_10.rename(columns={
+        "peringkat": "Peringkat",
+        "id": "ID",
+        "gaji": "Gaji (Juta Rupiah/Bulan)",
+        "cicilan": "Persentase Cicilan (%)",
+        "skor_risiko": "Skor Risiko"
+    })
 
     top_10.to_excel(
         lokasi_file,

@@ -21,15 +21,20 @@ def main():
         semua_data, top_10 = buat_peringkat(data)
         print("Perhitungan risiko berhasil!")
 
-        # 3. Menampilkan hasil Top 10
+        # 3. Menampilkan seluruh hasil ranking untuk pengecekan
+        print("\n[3] SELURUH HASIL PERINGKAT")
+        print(semua_data[ ["peringkat", "id", "gaji", "cicilan", "skor_risiko"]
+        ].to_string(index=False))
+
+        # 4. Menampilkan hasil Top 10
         print("\n[3] TOP 10 CALON DEBITUR DENGAN RISIKO TERENDAH")
         print(top_10.to_string(index=False))
 
-        # 4. Menyimpan hasil ke Excel
+        # 5. Menyimpan hasil ke Excel
         print("\n[4] Menyimpan hasil ranking...")
         simpan_peringkat(top_10)
 
-        # 5. Membuat grafik Top 10
+        # 6. Membuat grafik Top 10
         print("\n[5] Membuat grafik Top 10...")
         grafik_top_10(top_10)
         print("\n" + "=" * 50)
