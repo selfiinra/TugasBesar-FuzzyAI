@@ -77,13 +77,12 @@ def simpan_peringkat(top_10):
         "skor_risiko": "Skor Risiko"
     })
 
-    top_10.to_excel(
-        lokasi_file,
-        index=False
+    top_10_excel.to_excel(
+    lokasi_file,
+    index=False
     )
     print(f"\nFile berhasil disimpan: {lokasi_file}")
-
-
+    
 # 4. MEMBUAT GRAFIK TOP 10 RISIKO KREDIT
 def grafik_top_10(top_10):
 
